@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG 6 | Clean Water and Sanitation</title>
+    <style>
+        :root {
+            --main-blue: #0077b6;
+            --light-blue: #ade8f4;
+            --dark-navy: #023e8a;
+            --bg-color: #f8fbff;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-navy);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--white);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--main-blue);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-navy);
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(2, 62, 138, 0.7), rgba(0, 119, 182, 0.7)), 
+                        url('https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=2070') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; }
+
+        /* Sections */
+        section { padding: 80px 10%; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.5rem; color: var(--main-blue); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+        .card i { font-size: 2rem; display: block; margin-bottom: 15px; }
+
+        /* Tracker Box */
+        .tracker-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid var(--main-blue);
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .result-box {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--dark-navy);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">💧 SDG 6 Monitor</a>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#tracker">Tracker</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Clean Water and Sanitation</h1>
+        <p>Ensuring sustainable water management and sanitation for everyone, everywhere.</p>
+    </section>
+
+    <section id="about">
+        <h2>The Global Challenge</h2>
+        <div class="grid">
+            <div class="card">
+                <span>⚠️</span>
+                <h3>Water Scarcity</h3>
+                <p>Millions still lack access to basic drinking water services, especially in rural areas.</p>
+            </div>
+            <div class="card">
+                <span>🧼</span>
+                <h3>Hygiene</h3>
+                <p>Proper sanitation is key to preventing diseases and ensuring human dignity.</p>
+            </div>
+            <div class="card">
+                <span>🌊</span>
+                <h3>Ecosystems</h3>
+                <p>Protecting rivers and lakes is essential to maintaining our planet's biodiversity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" style="background: #e9f5ff;">
+        <h2>Conservation Tips</h2>
+        <div class="grid">
+            <div class="card">
+                <h4>Fix Leaks</h4>
+                <p>A single dripping tap can waste over 15 liters of water a day.</p>
+            </div>
+            <div class="card">
+                <h4>Short Showers</h4>
+                <p>Reducing shower time by 2 minutes can save up to 30 liters.</p>
+            </div>
+            <div class="card">
+                <h4>Reuse Water</h4>
+                <p>Use water from washing vegetables to water your plants.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tracker">
+        <h2>Water Footprint Calculator</h2>
+        <div class="tracker-container">
+            <div class="input-row">
+                <span>Showers taken today:</span>
+                <input type="number" id="showers" value="0" min="0" oninput="calculate()">
+            </div>
+            <div class="input-row">
+                <span>Minutes using the tap:</span>
+                <input type="number" id="taps" value="0" min="0" oninput="calculate()">
+            </div>
+            <div class="input-row">
+                <span>Toilet flushes:</span>
+                <input type="number" id="flushes" value="0" min="0" oninput="calculate()">
+            </div>
+
+            <div class="result-box">
+                <h3>Total Usage: <span id="total">0</span> Liters</h3>
+                <div id="feedback">Enter your usage to get feedback</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Student Project | Sustainable Development Goal 6: Clean Water and Sanitation</p>
+    </footer>
+
+    <script>
+        function calculate() {
+            const s = document.getElementById('showers').value * 35;
+            const t = document.getElementById('taps').value * 6;
+            const f = document.getElementById('flushes').value * 6;
+            
+            const total = s + t + f;
+            document.getElementById('total').innerText = total;
+
+            const feedback = document.getElementById('feedback');
+            if (total === 0) {
+                feedback.innerText = "Enter your usage to get feedback";
+                feedback.style.background = "none";
+            } else if (total < 70) {
+                feedback.innerText = "Excellent! You are a water-saving champion. 🌟";
+                feedback.style.background = "#d4edda";
+            } else if (total <= 150) {
+                feedback.innerText = "Good, but try to be more mindful of your usage. 💧";
+                feedback.style.background = "#fff3cd";
+            } else {
+                feedback.innerText = "High usage! Try to follow our tips to reduce your footprint. 🛑";
+                feedback.style.background = "#f8d7da";
+            }
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG 6 | Clean Water and Sanitation</title>
+    <style>
+        :root {
+            --main-blue: #0077b6;
+            --light-blue: #ade8f4;
+            --dark-navy: #023e8a;
+            --bg-color: #f8fbff;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-navy);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--white);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--main-blue);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-navy);
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(2, 62, 138, 0.7), rgba(0, 119, 182, 0.7)), 
+                        url('https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=2070') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; }
+
+        /* Sections */
+        section { padding: 80px 10%; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.5rem; color: var(--main-blue); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+        .card i { font-size: 2rem; display: block; margin-bottom: 15px; }
+
+        /* Tracker Box */
+        .tracker-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid var(--main-blue);
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .result-box {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--dark-navy);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">💧 SDG 6 Monitor</a>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#tracker">Tracker</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Clean Water and Sanitation</h1>
+        <p>Ensuring sustainable water management and sanitation for everyone, everywhere.</p>
+    </section>
+
+    <section id="about">
+        <h2>The Global Challenge</h2>
+        <div class="grid">
+            <div class="card">
+                <span>⚠️</span>
+                <h3>Water Scarcity</h3>
+                <p>Millions still lack access to basic drinking water services, especially in rural areas.</p>
+            </div>
+            <div class="card">
+                <span>🧼</span>
+                <h3>Hygiene</h3>
+                <p>Proper sanitation is key to preventing diseases and ensuring human dignity.</p>
+            </div>
+            <div class="card">
+                <span>🌊</span>
+                <h3>Ecosystems</h3>
+                <p>Protecting rivers and lakes is essential to maintaining our planet's biodiversity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" style="background: #e9f5ff;">
+        <h2>Conservation Tips</h2>
+        <div class="grid">
+            <div class="card">
+                <h4>Fix Leaks</h4>
+                <p>A single dripping tap can waste over 15 liters of water a day.</p>
+            </div>
+            <div class="card">
+                <h4>Short Showers</h4>
+                <p>Reducing shower time by 2 minutes can save up to 30 liters.</p>
+            </div>
+            <div class="card">
+                <h4>Reuse Water</h4>
+                <p>Use water from washing vegetables to water your plants.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tracker">
+        <h2>Water Footprint Calculator</h2>
+        <div class="tracker-container">
+            <div class="input-row">
+                <span>Showers taken today:</span>
+                <input type="number" id="showers" value="0" min="0" oninput="calculate()">
+            </div>
+            <div class="input-row">
+                <span>Minutes using the tap:</span>
+                <input type="number" id="taps" value="0" min="0" oninput="calculate()">
+            </div>
+            <div class="input-row">
+                <span>Toilet flushes:</span>
+                <input type="number" id="flushes" value="0" min="0" oninput="calculate()">
+            </div>
+
+            <div class="result-box">
+                <h3>Total Usage: <span id="total">0</span> Liters</h3>
+                <div id="feedback">Enter your usage to get feedback</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Student Project | Sustainable Development Goal 6: Clean Water and Sanitation</p>
+    </footer>
+
+    <script>
+        function calculate() {
+            const s = document.getElementById('showers').value * 35;
+            const t = document.getElementById('taps').value * 6;
+            const f = document.getElementById('flushes').value * 6;
+            
+            const total = s + t + f;
+            document.getElementById('total').innerText = total;
+
+            const feedback = document.getElementById('feedback');
+            if (total === 0) {
+                feedback.innerText = "Enter your usage to get feedback";
+                feedback.style.background = "none";
+            } else if (total < 70) {
+                feedback.innerText = "Excellent! You are a water-saving champion. 🌟";
+                feedback.style.background = "#d4edda";
+            } else if (total <= 150) {
+                feedback.innerText = "Good, but try to be more mindful of your usage. 💧";
+                feedback.style.background = "#fff3cd";
+            } else {
+                feedback.innerText = "High usage! Try to follow our tips to reduce your footprint. 🛑";
+                feedback.style.background = "#f8d7da";
+            }
+        }
+    </script>
+</body>
+</ht
